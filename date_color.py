@@ -1,13 +1,12 @@
-import tools
+import random
+
 from rich import print
 
-my_date = tools.ask_number(question="choice a date", date=True)
+my_date = "08121986"
+
 my_date_list_str = [my_date[i:i+2] for i in range(0, len(my_date), 2)]
 my_date_list_int = [int(my_date[i:i+2]) for i in range(0, len(my_date), 2)]
-total_date = "0"
-
-for i in my_date:
-    total_date = str(int(int(total_date) + int(i)))
+total_date = sum(my_date_list_int)
 
 light = int(total_date) * 4
 white = int(total_date) * 6
@@ -19,7 +18,7 @@ total_date_white = str(white) if white <= 99 else f"{white:02x}"
 total_date_list = sum(my_date_list_int)
 total_date_list_b16 = int(str(total_date_list), 16)
         
-def date_to_color(date: str, order: str=None, full: bool=False)-> str | tuple[str]:
+def date_to_color(date: str, order: str | None=None, full: bool=False)-> str | tuple[str]:
     
     """
     date -> mandatory : str = "12345678"
@@ -95,15 +94,9 @@ def lightest_color(color: str, order: str="rgb")-> str:
     sum_b = int(b) * 2
     
     order_dict = {
-        "rgb" : f"{sum_r if sum_r <= 99 else f"{sum_r:02x}"}"\
-            f"{sum_g if sum_g <= 99 else f"{sum_g:02x}"}"\
-            f"{sum_b if sum_b <= 99 else f"{sum_b:02x}"}",
-        "gbr" : f"{sum_g  if sum_g <= 99 else f"{sum_g:02x}"}"\
-            f"{sum_b if sum_b <= 99 else f"{sum_b:02x}"}"\
-            f"{sum_r if sum_b <= 99 else f"{sum_b:02x}"}",
-        "brg" : f"{sum_b if sum_b <= 99 else f"{sum_b:02x}"}"\
-            f"{sum_r if sum_r <= 99 else f"{sum_r:02x}"}"\
-            f"{sum_g  if sum_g <= 99 else f"{sum_g:02x}"}"
+        "rgb" : rgb_to_hex(sum_r, sum_g, sum_b),
+        "gbr" : rgb_to_hex(sum_g, sum_b, sum_r),
+        "brg" : rgb_to_hex(sum_b, sum_r, sum_g)
     }
     
     return order_dict.get(order)
@@ -181,7 +174,43 @@ def hex_to_rgb(color: str)-> tuple[int]:
     
     return int(r, 16), int(g, 16), int(b, 16)
 
-grey = total_date if len(total_date) == 2 else f"0{total_date}"
+date_mixed = []
+error = 0
+
+while len(date_mixed) < (len(my_date_list_str)*6):
+    mixed = ""
+    while len(mixed) < 6:
+        choiced = random.choice(my_date_list_str)
+        if choiced not in mixed:
+            mixed += choiced
+    if mixed not in date_mixed:
+        date_mixed.append(mixed)
+    else:
+        error += 1
+    # print(f"[{'#00FF86'}]{error} : {len(date_mixed)}[/]")
+
+index = 0
+
+for i in sorted(date_mixed):
+    index += 1
+    
+    hex_color = f"#{i}" if not i.startswith("#") else v
+    light_rgb = lightest_color(color=i, order='rgb')
+    light_gbr = lightest_color(color=i, order='gbr')
+    light_brg = lightest_color(color=i, order='brg')
+    
+    r, g, b = hex_to_rgb(i)
+    
+    lumen = r * 0.2126 + g * 0.7152 + b * 0.0722
+    
+    text_color = "#f1986f" if lumen > 75 else "#080324"
+    
+    print(f"[{text_color} on {hex_color}]    {hex_color}    [/]")
+    print(f"[{text_color} on {light_rgb}]    {light_rgb}    [/]")
+    print(f"[{text_color} on {light_gbr}]    {light_gbr}    [/]")
+    print(f"[{text_color} on {light_brg}]    {light_brg}    [/]")
+
+"""grey = total_date if len(total_date) == 2 else f"0{total_date}"
 grey_dark = total_date_dark if len(total_date_dark) == 2 else f"0{total_date_dark}"
 grey_light = total_date_light if len(total_date_light) == 2 else f"0{total_date_light}"
 grey_lighter = total_date_lighter if len(total_date_lighter) == 2 else f"0{total_date_lighter}"
@@ -287,4 +316,4 @@ if saving == "y":
     data_list.insert(1, f"Name: {name_file.replace("_", " ").capitalize()}")
         
     tools.save_file(data=data_list, file_name=f"{name_file}.gpl", is_json=False)
-    tools.save_file(data=data_dict, file_name=f"{name_file}.json")
+    tools.save_file(data=data_dict, file_name=f"{name_file}.json")"""

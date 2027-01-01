@@ -29,6 +29,25 @@ def get_data_dir() -> Path:
 assets_dir = get_base_dir()
 data_dir = get_data_dir()
 
+# Variable utilitaire
+except_colors = [
+    "PRIMARY", "ON_PRIMARY", "PRIMARY_CONTAINER", "ON_PRIMARY_CONTAINER", "PRIMARY_FIXED", "PRIMARY_FIXED_DIM", "ON_PRIMARY_FIXED", "ON_PRIMARY_FIXED_VARIANT",
+    "SECONDARY", "ON_SECONDARY", "SECONDARY_CONTAINER", "ON_SECONDARY_CONTAINER", "SECONDARY_FIXED", "SECONDARY_FIXED_DIM", "ON_SECONDARY_FIXED", "ON_SECONDARY_FIXED_VARIANT",
+    "TERTIARY", "ON_TERTIARY", "TERTIARY_CONTAINER", "ON_TERTIARY_CONTAINER", "TERTIARY_FIXED", "TERTIARY_FIXED_DIM", "ON_TERTIARY_FIXED", "ON_TERTIARY_FIXED_VARIANT",
+    "ERROR", "ON_ERROR", "ERROR_CONTAINER", "ON_ERROR_CONTAINER",
+    "SURFACE", "ON_SURFACE", "ON_SURFACE_VARIANT", "SURFACE_TINT", "SURFACE_DIM", "SURFACE_BRIGHT", "SURFACE_CONTAINER", "SURFACE_CONTAINER_LOW", "SURFACE_CONTAINER_LOWEST", "SURFACE_CONTAINER_HIGH", "SURFACE_CONTAINER_HIGHEST",
+    "OUTLINE",
+    "OUTLINE_VARIANT",
+    "SHADOW",
+    "SCRIM",
+    "INVERSE_SURFACE",
+    "ON_INVERSE_SURFACE",
+    "INVERSE_PRIMARY",
+    "BLACK",
+    "WHITE",
+    "TRANSPARENT"
+]
+except_nb = ("0", "1", "2", "3", "4", "5", "6", "7", "8", "9")
 
 # load a JSON file
 def read_file(dir: str="data", file_name: str="config.json") -> dict|list[dict]|bool:
@@ -180,3 +199,8 @@ def ask_number(question: str, integer: bool = False, date: bool = False) -> str 
         if integer:
             return int(answer)
         return answer
+    
+def info(strong: bool=False, *args):
+    color = "#FF2500" if strong else "#FFFF25"
+    for i in args:
+        return print(f"[{color}]{i}[/]")

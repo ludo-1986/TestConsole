@@ -1,7 +1,8 @@
-import tools
 from rich import print
 
-word = input(f"Enter a name or word --> ").lower().strip()
+import tools
+
+word = input("Enter a name or word --> ").lower().strip()
 
 word_lower_hex = [bytes(i, "utf-8").hex() for i in word.lower()]
 word_lower_ascii = [ord(i) for i in word.lower()]
@@ -347,11 +348,11 @@ for k, v in sorted(color_base.items(), key=lambda item: item[0]):
     
 print(f"[{'#00FF86'}]{len(color_base)} colors[/]")
 
-saving = input(f"save the colors to a file (y/n) --> ").lower().strip()
+saving = input("save the colors to a file (y/n) --> ").lower().strip()
 
 if saving == "y":
 
-    name_file = input(f"Give the files a name --> ").strip().replace(" ", "_").lower()
+    name_file = input("Give the files a name --> ").strip().replace(" ", "_").lower()
     
     data_list.insert(1, f"Name: {name_file.replace("_", " ").capitalize()}")
         
